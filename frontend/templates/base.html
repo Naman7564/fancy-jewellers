@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}Fancy Jewellers | Luxury Jewellery Collection{% endblock %}</title>
+    <meta name="description" content="Discover Fancy Jewellers, a premium collection of timeless gold, diamond rings, necklaces, bangles, and earrings.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Farhan&background=d4af37&color=fff&rounded=true" alt="User" class="avatar">
+                <div class="greeting">
+                    <span class="small-text">Hey, Good Morning</span>
+                    <strong class="user-name">Muhammad Farhan <i class="ph-fill ph-check-circle verified"></i></strong>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn position-relative" aria-label="Notifications">
+                    <i class="ph ph-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <button class="icon-btn" aria-label="Messages">
+                    <i class="ph ph-chat-teardrop"></i>
+                </button>
+            </div>
+        </div>
+        <div class="search-container">
+            <form action="/search" method="GET" class="search-form">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" name="q" placeholder="Explore Timeless Jewellery..." class="search-input">
+                <button type="button" class="filter-btn"><i class="ph ph-sliders-horizontal"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="/" class="nav-item active">
+            <i class="ph-fill ph-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="/catalog" class="nav-item">
+            <i class="ph ph-squares-four"></i>
+            <span>Explore</span>
+        </a>
+        <a href="/cart" class="nav-item position-relative">
+            <i class="ph ph-shopping-bag"></i>
+            <span>Cart</span>
+            <span class="cart-badge">0</span>
+        </a>
+        <a href="/wishlist" class="nav-item">
+            <i class="ph ph-heart"></i>
+            <span>Save</span>
+        </a>
+        <a href="/profile" class="nav-item">
+            <i class="ph ph-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+    
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

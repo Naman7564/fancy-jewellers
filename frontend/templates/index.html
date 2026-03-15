@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Timeless Jewellery Collection</h1>
+        <p class="hero-subtitle">50% Off Jewellery Collection 2026<br>Free Shipping over $99+ for International Orders</p>
+        <button class="btn-primary">Explore Now</button>
+    </div>
+</div>
+
+<!-- Trending Collections -->
+<div class="section-header">
+    <h2 class="section-title">Trending Collections</h2>
+    <a href="#" class="see-all">See All <i class="ph ph-caret-right"></i></a>
+</div>
+<div class="categories-slider">
+    <div class="category-card">
+        <div class="category-icon">
+            <img src="{% static 'images/necklace-icon.png' %}" alt="Necklaces" style="width:24px;">
+        </div>
+        <div class="category-title">Necklaces</div>
+        <div class="category-count">Only 34 Sets Available</div>
+    </div>
+    <div class="category-card">
+        <div class="category-icon">
+            <img src="{% static 'images/ring-icon.png' %}" alt="Rings" style="width:24px;">
+        </div>
+        <div class="category-title">Rings</div>
+        <div class="category-count">Only 70 Sets Available</div>
+    </div>
+    <div class="category-card">
+        <div class="category-icon">
+            <img src="{% static 'images/earring-icon.png' %}" alt="Earrings" style="width:24px;">
+        </div>
+        <div class="category-title">Earrings</div>
+        <div class="category-count">Only 50 Sets Available</div>
+    </div>
+</div>
+
+<!-- What's New Today? -->
+<div class="section-header" style="margin-top:24px;">
+    <h2 class="section-title">What's New Today?</h2>
+    <a href="#" class="see-all">See All <i class="ph ph-caret-right"></i></a>
+</div>
+<div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+        <span class="product-badge">10% Save</span>
+        <button class="wishlist-btn"><i class="ph ph-heart"></i></button>
+        <img src="{% static 'images/gold_ring_1.png' %}" alt="Gold Adjustable Ring" class="product-img">
+        <h3 class="product-title">Gold Adjustable Kara Br...</h3>
+        <p class="product-colors">Colour: Gold, Silver</p>
+        <div class="product-footer">
+            <div class="price-container">
+                <div class="price">AED 900</div>
+                <div class="old-price">AED 999</div>
+            </div>
+            <button class="add-btn"><i class="ph ph-plus"></i></button>
+        </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card">
+        <span class="product-badge">15% Save</span>
+        <button class="wishlist-btn"><i class="ph ph-heart"></i></button>
+        <img src="{% static 'images/gold_earring_1.png' %}" alt="Zircon Locket Set" class="product-img">
+        <h3 class="product-title">Zircon Locket Set-42 (Si...</h3>
+        <p class="product-colors">Colour: Gold, Silver</p>
+        <div class="product-footer">
+            <div class="price-container">
+                <div class="price">AED 600</div>
+                <div class="old-price">AED 510</div>
+            </div>
+            <button class="add-btn"><i class="ph ph-plus"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Most Loved Collections -->
+<div class="section-header" style="margin-top:24px;">
+    <h2 class="section-title">Most Loved Collections</h2>
+    <a href="#" class="see-all">See All <i class="ph ph-caret-right"></i></a>
+</div>
+<!-- End Main Content -->
+{% endblock %}
