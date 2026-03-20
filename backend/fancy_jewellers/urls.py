@@ -3,6 +3,7 @@ from django.urls import path, include
 from django.db.models import Sum
 from django.conf import settings
 from django.conf.urls.static import static
+from users.views import profile_view
 
 # Inject dashboard stats into default admin site
 def custom_admin_index(self, request, extra_context=None):
@@ -26,6 +27,9 @@ admin.site.index = custom_admin_index.__get__(admin.site, admin.site.__class__)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('products.urls')),
+    path('cart/', include('cart.urls', namespace='cart')),
+    path('wishlist/', include('users.urls', namespace='wishlist')),
+    path('profile/', profile_view, name='profile'),
 ]
 
 if settings.DEBUG:

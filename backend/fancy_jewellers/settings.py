@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'products',
     'orders',
     'users',
+    'cart',
 ]
 
 MIDDLEWARE = [
@@ -133,3 +134,7 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR.parent, 'frontend', 'media')
 
 AUTH_USER_MODEL = 'users.User'
+
+LOGIN_URL = '/admin/login/'
+LOGIN_REDIRECT_URL = '/wishlist/'
+LOGOUT_REDIRECT_URL = '/'

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Catalog | Fancy Jewellers{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+    <!-- Page Header -->
+    <div class="catalog-header">
+        <h1 class="catalog-title">Explore Collection</h1>
+        <p class="catalog-subtitle">Discover our exquisite jewellery pieces</p>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="categories-slider">
+            <a href="?category=rings" class="category-card {% if request.GET.category == 'rings' %}active{% endif %}">
+                <div class="category-icon">
+                    <img src="{% static 'images/ring-icon.png' %}" alt="Rings">
+                </div>
+                <span class="category-title">Rings</span>
+                <span class="category-count">Elegant</span>
+            </a>
+            <a href="?category=necklaces" class="category-card {% if request.GET.category == 'necklaces' %}active{% endif %}">
+                <div class="category-icon">
+                    <img src="{% static 'images/necklace-icon.png' %}" alt="Necklaces">
+                </div>
+                <span class="category-title">Necklaces</span>
+                <span class="category-count">Stunning</span>
+            </a>
+            <a href="?category=earrings" class="category-card {% if request.GET.category == 'earrings' %}active{% endif %}">
+                <div class="category-icon">
+                    <img src="{% static 'images/earring-icon.png' %}" alt="Earrings">
+                </div>
+                <span class="category-title">Earrings</span>
+                <span class="category-count">Beautiful</span>
+            </a>
+            <a href="/catalog/" class="category-card {% if not request.GET.category %}active{% endif %}">
+                <div class="category-icon all-icon">
+                    <i class="ph ph-squares-four"></i>
+                </div>
+                <span class="category-title">All</span>
+                <span class="category-count">View All</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <span class="results-count">{{ products|length }} Products</span>
+        <div class="sort-wrapper">
+            <i class="ph ph-faders"></i>
+            <select name="sort" class="sort-select" onchange="window.location.href='?{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}sort=' + this.value">
+                <option value="">Sort by</option>
+                <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest First</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <section class="catalog-products">
+        {% if products %}
+        <div class="catalog-grid">
+            {% for product in products %}
+            <div class="catalog-card">
+                <a href="{% url 'product_detail' product.slug %}">
+                    <div class="catalog-image-wrapper">
+                        {% if product.images.first %}
+                        <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="catalog-image">
+                        {% else %}
+                        <img src="{% static 'images/gold_ring_1.png' %}" alt="{{ product.name }}" class="catalog-image">
+                        {% endif %}
+                        {% if product.discount > 0 %}
+                        <span class="discount-badge">-{{ product.discount }}%</span>
+                        {% endif %}
+                        {% if product.new_arrival %}
+                        <span class="new-badge">New</span>
+                        {% endif %}
+                    </div>
+                    <div class="catalog-info">
+                        <span class="catalog-category">{{ product.category.name }}</span>
+                        <h3 class="catalog-name">{{ product.name }}</h3>
+                        <div class="catalog-price-row">
+                            <div class="catalog-prices">
+                                {% if product.discount > 0 %}
+                                <span class="catalog-old-price">${{ product.price }}</span>
+                                <span class="catalog-price">${{ product.final_price|floatformat:2 }}</span>
+                                {% else %}
+                                <span class="catalog-price">${{ product.price }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="catalog-cart-btn" data-product-id="{{ product.id }}">
+                                <i class="ph ph-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="ph ph-package"></i>
+            </div>
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or browse all categories</p>
+            <a href="/catalog/" class="empty-btn">View All Products</a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

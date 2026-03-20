@@ -20,27 +20,31 @@
     <header class="navbar">
         <div class="nav-container">
             <div class="user-info">
-                <img src="https://ui-avatars.com/api/?name=Farhan&background=d4af37&color=fff&rounded=true" alt="User" class="avatar">
+                <div class="avatar-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=Naman+Jain&background=d4af37&color=fff&rounded=true" alt="User" class="avatar">
+                    <span class="online-indicator"></span>
+                </div>
                 <div class="greeting">
-                    <span class="small-text">Hey, Good Morning</span>
-                    <strong class="user-name">Muhammad Farhan <i class="ph-fill ph-check-circle verified"></i></strong>
+                    <span class="small-text">Welcome back</span>
+                    <strong class="user-name">Naman Jain <i class="ph-fill ph-check-circle verified"></i></strong>
                 </div>
             </div>
             <div class="nav-actions">
-                <button class="icon-btn position-relative" aria-label="Notifications">
+                <button class="icon-btn" aria-label="Notifications">
                     <i class="ph ph-bell"></i>
-                    <span class="notification-dot"></span>
+                    <span class="notification-badge">3</span>
                 </button>
-                <button class="icon-btn" aria-label="Messages">
-                    <i class="ph ph-chat-teardrop"></i>
+                <button class="icon-btn" aria-label="Cart">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span class="cart-badge-mini">2</span>
                 </button>
             </div>
         </div>
         <div class="search-container">
             <form action="/search" method="GET" class="search-form">
                 <i class="ph ph-magnifying-glass search-icon"></i>
-                <input type="text" name="q" placeholder="Explore Timeless Jewellery..." class="search-input">
-                <button type="button" class="filter-btn"><i class="ph ph-sliders-horizontal"></i></button>
+                <input type="text" name="q" placeholder="Search for jewellery..." class="search-input">
+                <button type="button" class="voice-btn"><i class="ph ph-microphone"></i></button>
             </form>
         </div>
     </header>
@@ -52,30 +56,59 @@
     </main>
 
     <!-- Bottom Navigation (Mobile) -->
-    <nav class="bottom-nav">
-        <a href="/" class="nav-item active">
-            <i class="ph-fill ph-house"></i>
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="/" class="nav-item {% block nav_home %}{% endblock %}" data-page="home">
+            <div class="nav-icon-wrapper">
+                <i class="ph ph-house"></i>
+            </div>
             <span>Home</span>
         </a>
-        <a href="/catalog" class="nav-item">
-            <i class="ph ph-squares-four"></i>
+        <a href="/catalog/" class="nav-item {% block nav_explore %}{% endblock %}" data-page="explore">
+            <div class="nav-icon-wrapper">
+                <i class="ph ph-squares-four"></i>
+            </div>
             <span>Explore</span>
         </a>
-        <a href="/cart" class="nav-item position-relative">
-            <i class="ph ph-shopping-bag"></i>
+        <a href="/cart/" class="nav-item" data-page="cart">
+            <div class="nav-icon-wrapper cart-icon-wrapper">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
             <span>Cart</span>
-            <span class="cart-badge">0</span>
         </a>
-        <a href="/wishlist" class="nav-item">
-            <i class="ph ph-heart"></i>
-            <span>Save</span>
+        <a href="/wishlist/" class="nav-item {% block nav_wishlist %}{% endblock %}" data-page="wishlist">
+            <div class="nav-icon-wrapper">
+                <i class="ph ph-heart"></i>
+            </div>
+            <span>Wishlist</span>
         </a>
-        <a href="/profile" class="nav-item">
-            <i class="ph ph-user"></i>
+        <a href="/profile/" class="nav-item {% block nav_profile %}{% endblock %}" data-page="profile">
+            <div class="nav-icon-wrapper">
+                <i class="ph ph-user"></i>
+            </div>
             <span>Profile</span>
         </a>
     </nav>
     
+    <script>
+        // Highlight active nav item based on current path
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const href = item.getAttribute('href');
+                if (currentPath === href || (href !== '/' && currentPath.startsWith(href))) {
+                    item.classList.add('active');
+                    const icon = item.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('ph');
+                        icon.classList.add('ph-fill');
+                    }
+                }
+            });
+        });
+    </script>
     <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

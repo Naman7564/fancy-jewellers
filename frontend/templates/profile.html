@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile | Fancy Jewellers{% endblock %}
+
+{% block nav_profile %}active{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <img src="https://ui-avatars.com/api/?name={{ user.first_name|default:user.username }}+{{ user.last_name }}&background=d4af37&color=fff&rounded=true&size=120" alt="{{ user.username }}">
+            <span class="verified-badge"><i class="ph-fill ph-check-circle"></i></span>
+        </div>
+        <h1 class="profile-name">{{ user.first_name|default:user.username }} {{ user.last_name }}</h1>
+        <p class="profile-email">{{ user.email }}</p>
+    </div>
+
+    <div class="profile-section">
+        <h2 class="section-title">
+            <i class="ph ph-user-circle"></i>
+            Personal Information
+        </h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Username</span>
+                <span class="info-value">{{ user.username }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{ user.email|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Phone</span>
+                <span class="info-value">{{ user.phone|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Member Since</span>
+                <span class="info-value">{{ user.date_joined|date:"F d, Y" }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h2 class="section-title">
+            <i class="ph ph-map-pin"></i>
+            Address Information
+        </h2>
+        <div class="info-grid">
+            <div class="info-item full-width">
+                <span class="info-label">Address</span>
+                <span class="info-value">{{ user.address|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">City</span>
+                <span class="info-value">{{ user.city|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">State</span>
+                <span class="info-value">{{ user.state|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Pincode</span>
+                <span class="info-value">{{ user.pincode|default:"Not provided" }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        <a href="/wishlist/" class="action-btn">
+            <i class="ph ph-heart"></i>
+            My Wishlist
+        </a>
+        <a href="/cart/" class="action-btn">
+            <i class="ph ph-shopping-bag"></i>
+            My Cart
+        </a>
+    </div>
+</div>
+
+<style>
+.profile-page {
+    padding-bottom: 120px;
+}
+
+.profile-header {
+    text-align: center;
+    padding: 32px 0;
+}
+
+.profile-avatar {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.profile-avatar img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+}
+
+.verified-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: var(--gold);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.verified-badge i {
+    font-size: 12px;
+}
+
+.profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.profile-email {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.profile-section {
+    background: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title i {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-item.full-width {
+    grid-column: span 2;
+}
+
+.info-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.profile-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 20px;
+    border-radius: var(--border-radius-lg);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 2px solid rgba(189, 160, 97, 0.3);
+    box-shadow: var(--shadow-soft);
+}
+
+.action-btn i {
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.action-btn:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+}
+</style>
+{% endblock %}
